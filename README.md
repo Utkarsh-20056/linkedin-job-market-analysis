@@ -7,7 +7,7 @@ An end-to-end, interactive **Power BI** dashboard analyzing **124,000+ LinkedIn 
 ## 📸 Dashboard Preview
 
 ### 1. Job Market Overview (Home)
-![Home Dashboard](screenshots/home_dashboard.png)
+![Home Dashboard](screenshots/Home_Dashboard.png)
 
 ### 2. Compensation & Salary Analysis
 ![Salary Charts](screenshots/salary_dashboard.png)
