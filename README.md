@@ -1,114 +1,78 @@
-# LinkedIn Job Market Analysis
+# 📊 LinkedIn Job Market Analysis Dashboard (Power BI)
 
-**SQL | MySQL | Power BI | Data Analytics**
+An end-to-end, interactive **Power BI** dashboard analyzing **124,000+ LinkedIn job postings** across **24,500+ companies**. Built on a multi-table Star Schema data model, this report delivers executive-level insights into hiring volume, geographic demand, experience-level trends, and compensation benchmarks through an app-like navigation interface.
 
-**Project Status: In Progress**
+---
 
-## 1. Project Overview
+## 📸 Dashboard Preview
 
-This project focuses on analyzing LinkedIn job posting data to explore job market trends, salary distributions, in-demand skills, company hiring patterns and employment opportunities.
+### 1. Job Market Overview (Home)
+![Home Dashboard](screenshots/home_dashboard.png)
 
-The objective is to transform raw job market datasets into structured information and meaningful business insights using MySQL and Power BI.
+### 2. Compensation & Salary Analysis
+![Salary Charts](screenshots/salary_dashboard.png)
 
-The project follows an end-to-end data analytics workflow, starting with database preparation and SQL analysis, followed by data modelling and interactive dashboard development.
+---
 
-## 2. Tools & Technologies
+## 🎯 Project Objectives
+- Analyze global and regional hiring volume across countries, cities, and top hiring companies.
+- Track job posting trends over time and evaluate applicant engagement (`Total Views`, `Total Applications`, and `Application Rate %`).
+- Benchmark compensation across job titles, locations, companies, work types, and experience levels using cleaned, outlier-free salary data.
+- Deliver a clean, app-style user experience with persistent slicers, active-tab bookmark navigation, and one-click filter resets.
 
-- **MySQL:** Database creation, data management, SQL queries, joins, CTEs and analytical operations.
-- **Power BI:** Data transformation, data modelling, DAX and interactive dashboard development.
-- **Power Query:** Data preparation and transformation.
-- **Excel / CSV:** Dataset inspection and source data management.
+---
 
-## 3. Dataset
+## 🛠️ Tech Stack & Tools
+- **BI & Visualization:** Microsoft Power BI Desktop
+- **Data Transformation:** Power Query (M)
+- **Analytics & Modeling:** DAX, Star Schema Data Modeling
+- **Data Source:** SQL / Kaggle LinkedIn Job Postings Dataset (`ArshKA/LinkedIn-Job-Scraper`)
 
-The project uses 11 interconnected datasets containing information about LinkedIn job postings, companies, salaries, skills, industries and employee counts.
+---
 
-Key datasets include:
+## 🗂️ Data Model & Engineering
+The dataset is structured as a **Star Schema** centered around the `postings` fact table, connected to supporting dimension and detail tables (`companies`, `salaries`, `industries`, `job_industries`, `benefits`, `employee_counts`).
 
-- Postings
-- Companies
-- Salaries
-- Skills
-- Job Skills
-- Industries
-- Job Industries
-- Benefits
-- Company Industries
-- Company Specialities
-- Employee Counts
+### Key Data Cleaning & Transformation Steps
+- **Outlier Sanitization (Power Query):** Extreme salary anomalies (such as hourly rates mistakenly multiplied into multi-million-dollar figures) were filtered out by constraining `normalized_salary` to a realistic `$15,000 – $500,000` range, converting out-of-range values to `null` so non-salary job counts remain intact.
+- **Date Normalization:** Converted raw Unix epoch timestamps into standard date fields (`listed_date`) to enable time-series trend analysis.
+- **Relationship & Filter Propagation:** Configured Star Schema relationships with bidirectional cross-filtering (`Both`) on bridge tables to ensure accurate filtering across multi-table visuals.
+- **Dedicated Measures Table:** Centralized all core KPIs (`Total Jobs`, `Total Companies`, `Total Views`, `Total Applications`, `Average Salary`, `Median Salary`, `Highest Salary`, and `Application Rate %`) inside a dedicated `_Measures` table.
 
-These datasets provide the foundation for exploring relationships between job roles, companies, required skills and salary information.
+---
 
-## 4. Project Workflow
+## 📈 Dashboard Features & Pages
 
-1. Dataset collection and initial inspection.
-2. Database creation and CSV imports into MySQL.
-3. Relational database structure and ER diagram preparation.
-4. SQL queries for data exploration and analysis.
-5. Data preparation and transformation using Power Query.
-6. Data modelling and relationship development in Power BI.
-7. DAX measures and KPI development.
-8. Interactive dashboard creation.
-9. Business insights and analytical conclusions.
+### 1. Home (Job Market Overview)
+- **KPI Summary Strip:** `124K` Total Jobs | `24.5K` Total Companies | `2M` Total Views | `247K` Total Applications | `$96K` Average Salary | `14%` Application Rate.
+- **Geographic Breakdown:** `Job Postings by Country` and `Total Jobs by Location` (Top 10).
+- **Time-Series Analysis:** `Job Postings Trend Over Time` line chart tracking daily/weekly posting spikes.
+- **Workforce Mix:** `Job Postings by Experience Level`, `Total Jobs by Company` (Top 10), and `Job Postings by Work Type` donut chart.
 
-## 5. Current Progress
+### 2. Salary Charts (Compensation Analysis)
+- **Salary KPIs:** `$83K` Median Salary | `$96K` Average Salary | `$500K` Highest Salary (capped).
+- **Top-Paying Benchmarks:** `Top 10 Highest-Paying Job Titles`, `Top 10 Highest-Paying Locations`, and `Top 10 Highest-Paying Companies`.
+- **Compensation Breakdown:** `Average Salary by Work Type` and `Average Salary by Experience Level`.
 
-- [x] Dataset collection and inspection.
-- [x] MySQL database creation.
-- [x] Importing 11 datasets into MySQL.
-- [x] Connecting dataset tables to Power BI.
-- [x] Initial dashboard planning and development.
-- [ ] Data validation and cleaning.
-- [ ] Final relationship modelling.
-- [ ] SQL-based analytical queries.
-- [ ] DAX measures and KPI development.
-- [ ] Interactive dashboard completion.
-- [ ] Business insights and final documentation.
+### 3. Interactive App-Style Navigation
+- **Persistent Sidebar Slicers:** Filter both views dynamically by **Work Type**, **Experience Level**, and **Medium of Work**.
+- **Bookmark Navigation:** Seamless switching between **Home** and **Salary Charts** with active-button visual states.
+- **Reset Filters Button:** One-click bookmark action that clears all active slicers without leaving the current tab.
 
-## 6. Key Analysis Areas
+---
 
-The project aims to investigate:
+## 💡 Key Insights
+- **Market Concentration:** The **United States** accounts for the overwhelming majority of postings (**110K** out of 124K jobs), led by major hubs such as New York, Chicago, and Houston.
+- **Work Type Dominance:** **Full-time** roles represent roughly **80%** of all job postings, followed by Contract and Part-time opportunities.
+- **Experience Demand:** **Mid-Senior level** (`41K`) and **Entry level** (`37K`) roles drive the bulk of hiring volume.
+- **Compensation Hierarchy:** Average pay scales predictably with seniority—from **Internship (`$53K`)** and **Entry level (`$65K`)** up to **Director (`$171K`)** and **Executive (`$197K`)** roles. **Contract roles (`$103K`)** slightly edge out **Full-time (`$98K`)** in average annualized pay.
 
-- Job distribution across different locations.
-- Salary trends across job positions.
-- Most demanded technical and professional skills.
-- Remote, hybrid and onsite job opportunities.
-- Company hiring patterns.
-- Industry-wise employment trends.
-- Relationships between skills, job roles and salaries.
+---
 
-## 7. Repository Structure
-
+## 📁 Repository Structure
 ```text
-linkedin-job-market-analysis/
-│
-├── data/
-│   └── processed/
-│
-├── sql/
-│   ├── schema/
-│   ├── data_cleaning/
-│   └── analysis/
-│
-├── powerbi/
-│   └── LinkedIn_Job_Analysis.pbix
-│
+├── LinkedIn_Job_Analysis.pbix      # Power BI Desktop report file
 ├── screenshots/
-│   └── dashboard/
-│
-├── docs/
-│   └── er_diagram.png
-│
-├── README.md
-└── .gitignore
-```
-
-## 8. Project Status
-
-This project is currently under development.
-
-The MySQL database has been created, all 11 datasets have been imported, and the initial Power BI development has started.
-
-Further work is focused on data validation, SQL analysis, data modelling, DAX calculations and building an interactive dashboard.
-
-More analytical findings and visualizations will be added as the project progresses.
+│   ├── home_dashboard.png          # Home tab preview
+│   └── salary_dashboard.png        # Salary Charts tab preview
+└── README.md                       # Project documentation
