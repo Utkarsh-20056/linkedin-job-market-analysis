@@ -1,5 +1,3 @@
-<img width="1283" height="634" alt="image" src="https://github.com/user-attachments/assets/d4724f1d-8b42-481b-975f-172c701da0c2" /># 📊 LinkedIn Job Market Analysis Dashboard (Power BI)
-
 An end-to-end, interactive **Power BI** dashboard analyzing **124,000+ LinkedIn job postings** across **24,500+ companies**. Built on a multi-table Star Schema data model, this report delivers executive-level insights into hiring volume, geographic demand, experience-level trends, and compensation benchmarks through an app-like navigation interface.
 
 ---
